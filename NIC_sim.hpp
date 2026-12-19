@@ -87,12 +87,55 @@ class nic_sim {
     common::open_port_vec open_ports;
     std::vector<std::string> RQ;
     std::vector<std::string> TQ;
+    uint8_t mac[MAC_SIZE];
+    uint8_t ip[IP_V4_SIZE];
+    uint8_t mask;
 
     /**
      * @note It is recommended and even encouraged to add new functions or
      *       additional parameters to the object, but the existing functionality
      *       must be implemented.
      */
+
+static std::string extract_between_delimiters(const std::string& input,
+                                        char delimiter,
+                                        int start_index,
+                                        int end_index = -1)
+    {
+        std::vector<size_t> positions;
+        size_t pos = input.find(delimiter);
+        size_t start = 0;
+
+        /* Create position vector. */
+        while (pos != std::string::npos) {
+            positions.push_back(pos);
+            pos = input.find(delimiter, pos + 1);
+        }
+
+        /* Check start index. */
+        if (start_index < 0 || start_index > static_cast<int>(positions.size())) {
+            return "";
+        }
+
+        if (start_index > 0) {
+            if (start_index > positions.size()) return ""; // invalid
+            start = positions[start_index - 1] + 1;
+        }
+
+        /* Extract everything after start delimiter to end of string. */
+        if (end_index == -1) {
+            return input.substr(start);
+        }
+
+        /* Validate end_index. */
+        if (end_index < start_index || end_index >= static_cast<int>(positions.size())) {
+            return "";
+        }
+
+        size_t len = positions[end_index] - start;
+
+        return input.substr(start, len);
+    }
 };
 
 #endif
