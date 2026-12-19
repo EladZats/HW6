@@ -1,0 +1,20 @@
+# Compiled programs and build artifacts
+*.exe
+*.o
+*.obj
+*.d
+
+# Editor and temporary files
+*~
+*.swp
+.DS_Store
+
+# Files supplied with the assignment
+/main.cpp
+/packets.hpp
+/NIC_sim.hpp
+/common.hpp
+/Tests/
+
+# Local copy of a supplied header
+/packets copy.hpp
