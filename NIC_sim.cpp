@@ -88,7 +88,7 @@ void nic_sim::nic_print_results(){
         }
         std::cout << std::endl;
     }
-
+    std::cout << std::endl;
 
     std::cout << "RQ:" << std::endl;
     for (size_t i = 0; i < RQ.size(); i++) {
@@ -100,7 +100,6 @@ void nic_sim::nic_print_results(){
     for (size_t i = 0; i < TQ.size(); i++) {
         std::cout << TQ[i] << std::endl;
     }
-    std::cout << std::endl;
 
 
 }
