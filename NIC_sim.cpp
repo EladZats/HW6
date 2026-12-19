@@ -76,17 +76,6 @@ void nic_sim::nic_flow(std::string packet_file){
 }
 
 void nic_sim::nic_print_results(){
-    std::cout << "RQ:" << std::endl;
-    for (size_t i = 0; i < RQ.size(); i++) {
-        std::cout << RQ[i] << std::endl;
-    }
-    std::cout << std::endl;
-
-    std::cout << "TQ:" << std::endl;
-    for (size_t i = 0; i < TQ.size(); i++) {
-        std::cout << TQ[i] << std::endl;
-    }
-    std::cout << std::endl;
 
     std::cout << "LOCAL DRAM:" << std::endl;
     for (size_t i = 0; i < open_ports.size(); i++) {
@@ -99,6 +88,21 @@ void nic_sim::nic_print_results(){
         }
         std::cout << std::endl;
     }
+
+
+    std::cout << "RQ:" << std::endl;
+    for (size_t i = 0; i < RQ.size(); i++) {
+        std::cout << RQ[i] << std::endl;
+    }
+    std::cout << std::endl;
+
+    std::cout << "TQ:" << std::endl;
+    for (size_t i = 0; i < TQ.size(); i++) {
+        std::cout << TQ[i] << std::endl;
+    }
+    std::cout << std::endl;
+
+
 }
 
 nic_sim::~nic_sim() {}
