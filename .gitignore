@@ -12,7 +12,6 @@
 # Files supplied with the assignment
 /main.cpp
 /packets.hpp
-/NIC_sim.hpp
 /common.hpp
 /Tests/
 
